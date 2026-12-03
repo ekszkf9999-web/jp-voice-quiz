@@ -1,0 +1,35 @@
+{
+  "name": "개초보 일본어 음성 퀴즈",
+  "short_name": "일본어 퀴즈",
+  "description": "일본어 회화를 원어민 음성으로 듣고 4지선다 퀴즈·롤플레이로 복습하는 오프라인 웹 앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f4f2ee",
+  "theme_color": "#c8395c",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

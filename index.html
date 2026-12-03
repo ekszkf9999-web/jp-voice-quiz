@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개초보 일본어 음성 퀴즈</title>
+<meta name="description" content="일본어 회화를 원어민 음성으로 듣고, 4지선다 퀴즈·롤플레이로 말해 보고, 마이크로 내 발음을 판정받는 오프라인 웹 앱">
+<meta name="theme-color" content="#c8395c">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="일본어 퀴즈">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+<script src="./data.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="header__row">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">あ</span>
+        <div class="brand__text">
+          <h1>개초보 일본어</h1>
+          <p id="brand-sub">듣고 · 따라 말하고 · 복습하는 음성 퀴즈</p>
+        </div>
+      </div>
+      <div class="speed" role="group" aria-label="음성 재생 속도">
+        <button class="speed__btn" type="button" data-act="rate" data-rate="0.75" aria-label="천천히 0.75배속으로 듣기">🐢 0.75x</button>
+        <button class="speed__btn" type="button" data-act="rate" data-rate="1" aria-label="보통 1배속으로 듣기">1.0x</button>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="일차 필터">
+      <button class="chip" type="button" data-act="filter" data-filter="all" aria-pressed="false">전체 <b data-count="all">0</b></button>
+      <button class="chip" type="button" data-act="filter" data-filter="1" aria-pressed="false">1일차 <b data-count="1">0</b></button>
+      <button class="chip" type="button" data-act="filter" data-filter="2" aria-pressed="false">2일차 <b data-count="2">0</b></button>
+      <button class="chip" type="button" data-act="filter" data-filter="3" aria-pressed="false">3일차 <b data-count="3">0</b></button>
+      <button class="chip" type="button" data-act="filter" data-filter="4" aria-pressed="false">4일차 <b data-count="4">0</b></button>
+      <button class="chip" type="button" data-act="filter" data-filter="5" aria-pressed="false">5일차 <b data-count="5">0</b></button>
+      <button class="chip" type="button" data-act="filter" data-filter="6" aria-pressed="true">6일차 <b data-count="6">0</b></button>
+      <button class="chip chip--wrong" type="button" data-act="filter" data-filter="wrong" aria-pressed="false">오답노트 <b data-count="wrong">0</b></button>
+    </div>
+    <div class="tts-note" id="tts-note" hidden>
+      <b>이 기기에서 일본어 음성을 찾지 못했어요.</b>
+      <span>글자와 한글 발음으로 그대로 연습할 수 있어요. 안드로이드라면 <i>설정 → 언어 및 입력 → 텍스트 음성 변환</i>에서 일본어 음성을 내려받으면 소리가 납니다.</span>
+    </div>
+    <div class="tts-note tts-note--mic" id="stt-note" hidden></div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" role="tablist" aria-label="학습 모드">
+    <button class="tab" type="button" role="tab" data-act="mode" data-mode="quiz" aria-selected="true">
+      <span class="tab__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="23" height="23"><path d="M4 13.5v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><rect x="2.6" y="12.6" width="4.4" height="7" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="17" y="12.6" width="4.4" height="7" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+      </span>
+      <span class="tab__label">듣기 퀴즈</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-act="mode" data-mode="roleplay" aria-selected="false">
+      <span class="tab__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="23" height="23"><path d="M4 5.5h11a2.5 2.5 0 0 1 2.5 2.5v5.5A2.5 2.5 0 0 1 15 16H9l-4 3.2V16H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.5 8.5H20a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2h-1v2.6L15.6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="tab__label">롤플레이</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-act="mode" data-mode="review" aria-selected="false">
+      <span class="tab__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="23" height="23"><path d="M4 5.2A1.7 1.7 0 0 1 5.7 3.5H11V20H5.7A1.7 1.7 0 0 1 4 18.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 5.2a1.7 1.7 0 0 0-1.7-1.7H13V20h5.3A1.7 1.7 0 0 0 20 18.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="tab__label">복습장</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sttsheet" id="sttsheet" role="dialog" aria-label="음성 인식" hidden>
+  <div class="sttsheet__head">
+    <span class="sttsheet__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="sttsheet__label">듣고 있어요…  일본어로 말해 보세요</span>
+    <button class="sttsheet__cancel" type="button" data-act="stt-cancel">그만</button>
+  </div>
+  <p class="sttsheet__text is-empty" id="stt-interim" lang="ja" aria-live="polite"></p>
+</div>
+<noscript><p style="padding:24px;font-family:system-ui">이 앱은 자바스크립트가 필요합니다.</p></noscript>
+</body>
+</html>

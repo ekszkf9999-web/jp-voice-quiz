@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="개초보 일본어 음성 퀴즈">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d64c6c"/>
+      <stop offset="1" stop-color="#8c213e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#g)"/>
+  <text x="232" y="330" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif"
+        font-size="256" font-weight="600" fill="#ffffff" text-anchor="middle">あ</text>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" opacity="0.92">
+    <path d="M372 328a27 27 0 0 1 0 44" stroke-width="11"/>
+    <path d="M403 308a62 62 0 0 1 0 84" stroke-width="10" opacity="0.8"/>
+    <path d="M434 288a97 97 0 0 1 0 124" stroke-width="9" opacity="0.6"/>
+  </g>
+</svg>
